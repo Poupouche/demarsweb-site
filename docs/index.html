@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rejouez un épisode de marché documenté et devinez la variation sur cinq séances.">
+  <meta name="theme-color" content="#edf2ef">
+  <title>Demarsweb · Défi boursier quotidien</title>
+  <link rel="stylesheet" href="./jeu.css">
+  <script type="module" src="./jeu.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap top">
+      <a id="brand-home" class="brand" href="./" aria-label="Demarsweb, accueil" data-label="homeLabel">Demarsweb</a>
+      <div class="top-tools">
+        <a id="archives-nav" href="./#archives" data-text="archives">Archives</a>
+        <div class="language-picker"><label for="language" data-text="language">Langue</label>
+          <select id="language"><option value="fr" lang="fr">Français</option><option value="en" lang="en">English</option></select>
+        </div>
+        <div class="points"><span data-text="score">Ton score</span><strong id="total">0 pt</strong></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="home" class="home" hidden>
+      <section class="daily-file" aria-labelledby="daily-title">
+        <p id="daily-date" class="eyebrow"></p>
+        <h1 id="daily-title">Le défi du jour</h1>
+        <p id="daily-meta" class="daily-meta"></p>
+        <p class="daily-instruction" data-text="instructions">Examine les documents et la courbe, puis pronostique les cinq séances suivantes.</p>
+        <div class="daily-evidence">
+          <h2 data-text="evidence">Pièces du dossier</h2>
+          <ul id="daily-clues"></ul>
+        </div>
+        <a id="open-daily" class="primary-link" href="?defi=jour">Ouvrir le dossier du jour</a>
+      </section>
+      <section id="archives" class="archives" aria-labelledby="archive-title">
+        <div class="archive-head">
+          <h2 id="archive-title" data-text="archiveTitle">Les archives</h2>
+          <p data-text="archiveHint">Choisis un dossier à rejouer en entraînement.</p>
+        </div>
+        <ul id="archive-list"></ul>
+      </section>
+    </div>
+    <article id="dossier" class="dossier" aria-labelledby="game-title" hidden>
+    <div class="file-nav">
+      <a id="back-home" href="./" data-text="back">Retour à l’accueil</a>
+    </div>
+    <header class="file-heading">
+      <p id="day" class="eyebrow"></p>
+      <h1 id="game-title">Dossier d’enquête</h1>
+      <p id="case-meta" class="case-meta"></p>
+    </header>
+    <div class="file-sheet">
+      <section class="market" aria-labelledby="ticker-name">
+        <div class="market-top">
+          <h2 id="ticker-name">Graphique du pari</h2>
+          <div class="quote"><strong id="quote-value"></strong><span id="quote-meta"></span></div>
+        </div>
+        <figure>
+          <div class="plot">
+            <canvas id="chart" role="img"></canvas>
+            <div id="chart-choices" class="chart-choices" role="group" aria-label="Fourchettes de prévision" data-label="ranges"></div>
+          </div>
+          <figcaption class="chart-meta">
+            <p id="point-detail"></p>
+            <div class="legend"><span data-text="observed">Observé avant le pari</span><span id="legend-future">5 séances à deviner</span></div>
+          </figcaption>
+        </figure>
+        <details class="observations">
+          <summary data-text="chartData">Données du graphique</summary>
+          <table>
+            <thead><tr><th scope="col" data-text="date">Date</th><th scope="col" data-text="value">Valeur</th><th scope="col" data-text="changeSince">Écart depuis le pari</th></tr></thead>
+            <tbody id="observations"></tbody>
+          </table>
+        </details>
+        <div class="bet-bottom">
+          <div>
+            <p id="selection" class="selection" aria-live="polite"></p>
+            <details class="rules"><summary data-text="scoring">Comment sont comptés les points ?</summary>
+              <p data-text="scoringDetail">Fourchette exacte 100 pts · à une case 70 · à deux cases 35 · au-delà 0.</p>
+            </details>
+          </div>
+          <div class="actions">
+            <button type="button" id="submit" data-text="submit" disabled>Valider mon pari</button>
+            <button type="button" id="retry" data-text="retry" hidden>Rejouer ce défi</button>
+          </div>
+        </div>
+        <section id="result" class="result" aria-live="polite" hidden>
+          <p class="eyebrow" id="verdict"></p>
+          <h2 id="result-title"></h2>
+          <p id="result-detail"></p>
+          <p id="result-period"></p>
+          <div class="result-sources" id="result-sources"></div>
+        </section>
+      </section>
+      <section class="clues" aria-labelledby="clue-title">
+        <div class="clue-head"><h2 id="clue-title" data-text="evidence">Pièces du dossier</h2><p id="cutoff"></p></div>
+        <div id="clue-tabs" class="clue-tabs" role="tablist" aria-label="Contexte et indices" data-label="tabs"></div>
+        <div id="clues"></div>
+      </section>
+    </div>
+    </article>
+    <footer><span data-text="historical">Épisodes historiques · Données de marché</span><span data-text="nextDay">Nouveau défi à minuit, heure de Paris</span></footer>
+  </main>
+</body>
+</html>
