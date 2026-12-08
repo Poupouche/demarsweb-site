@@ -1,4 +1,4 @@
-import { episodes } from './episodes.js';
+import { archiveEpisodesOn, dailyEpisodeOn } from './episodes.js';
 import { messages } from './langues.js';
 import { dossierCopy } from './dossiers-en.js';
 
@@ -6,8 +6,6 @@ const $ = (selector) => document.querySelector(selector);
 const canvas = $('#chart');
 const choices = $('#chart-choices');
 const paris = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
-const epoch = Date.parse('2026-12-08');
-const dailyEpisodes = episodes.filter((item) => !item.archiveOnly);
 const storage = 'le-rebond-historique-v1';
 const languageStorage = 'le-rebond-language';
 const scores = [100, 70, 35, 0, 0];
@@ -15,8 +13,9 @@ const params = new URLSearchParams(location.search);
 const requested = params.get('defi');
 let language, strings, dateFormat, historicalDate, chartDate, signed, quoteFormat;
 
-const practice = episodes.find((item) => item.id === requested) ?? null;
-const inDossier = Boolean(practice || requested === 'jour');
+const practice = archiveEpisodesOn(paris.format(new Date())).find((item) => item.id === requested) ?? null;
+const dailyRequested = requested === 'jour';
+let inDossier = false;
 let played = load();
 let day;
 let episode;
@@ -38,10 +37,6 @@ const amount = (value) => {
 const base = () => episode.series[cut()].value;
 const valueAt = (move) => basisPoints() ? base() + move / 100 : base() * (1 + move / 100);
 const moveBetween = (value, previous) => basisPoints() ? Math.round((value - previous) * 100) : 100 * (value / previous - 1);
-const dayEpisode = () => {
-  const offset = Math.floor((Date.parse(day) - epoch) / 86_400_000);
-  return dailyEpisodes[((offset % dailyEpisodes.length) + dailyEpisodes.length) % dailyEpisodes.length];
-};
 
 function preferredLanguage() {
   const requestedLanguage = params.get('lang');
@@ -128,21 +123,24 @@ function renderScore() {
 }
 
 function renderHome(rebuildArchives = false) {
-  const today = dossierCopy(dayEpisode(), language);
+  const daily = dailyEpisodeOn(day);
+  const today = daily && dossierCopy(daily, language);
   renderScore();
   $('#daily-date').textContent = `${strings.daily} · ${dateFormat.format(new Date())}`;
-  $('#daily-title').textContent = today.caseTitle;
-  $('#daily-meta').textContent = `${today.company} · ${dated(today.cutoff)}`;
-  $('#open-daily').textContent = played[day]?.episode === today.id ? strings.reviewDaily : strings.openDaily;
-  $('#daily-clues').replaceChildren(...today.clues.map(([, , headline]) => {
+  $('#daily-title').textContent = today?.caseTitle ?? strings.noDaily;
+  $('#daily-meta').textContent = today ? `${today.company} · ${dated(today.cutoff)}` : strings.playArchives;
+  $('.daily-instruction').hidden = !today;
+  $('.daily-evidence').hidden = !today;
+  $('#open-daily').hidden = !today;
+  $('#open-daily').textContent = today && played[day]?.episode === today.id ? strings.reviewDaily : strings.openDaily;
+  $('#daily-clues').replaceChildren(...(today?.clues ?? []).map(([, , headline]) => {
     const piece = document.createElement('li');
     piece.textContent = headline;
     return piece;
   }));
   const archive = $('#archive-list');
-  if (!rebuildArchives && archive.children.length) return;
-  const sorted = [...episodes].sort((a, b) => b.cutoff.localeCompare(a.cutoff));
-  archive.replaceChildren(...sorted.map((entry) => {
+  if (!rebuildArchives) return;
+  archive.replaceChildren(...archiveEpisodesOn(day).map((entry) => {
     const item = dossierCopy(entry, language);
     const row = document.createElement('li');
     const link = document.createElement('a');
@@ -218,7 +216,7 @@ function renderClues(active = 0) {
 
 function showEpisode(reset = true) {
   const active = reset ? 0 : Number($('#clue-tabs [aria-selected="true"]')?.dataset.clue ?? 0);
-  episode = dossierCopy(practice ?? dayEpisode(), language);
+  episode = dossierCopy(practice ?? dailyEpisodeOn(day), language);
   bands = ranges();
   if (reset) {
     selected = null;
@@ -248,10 +246,15 @@ function tick() {
   if (current === day) return;
   const initial = day === undefined;
   day = current;
+  inDossier = Boolean(practice || (dailyRequested && dailyEpisodeOn(day)));
+  $('#home').hidden = inDossier;
+  $('#dossier').hidden = !inDossier;
+  const tomorrow = new Date(Date.parse(day) + 86_400_000).toISOString().slice(0, 10);
+  $('[data-text="nextDay"]').hidden = !dailyEpisodeOn(tomorrow);
   if (inDossier) {
     if (initial || !practice) showEpisode();
   } else {
-    renderHome();
+    renderHome(true);
   }
 }
 
@@ -477,7 +480,7 @@ choices.addEventListener('click', (event) => {
 });
 $('#submit').addEventListener('click', () => {
   tick();
-  if (selected === null || entryForView()) return;
+  if (!inDossier || selected === null || entryForView()) return;
   const entry = { episode: episode.id, guess: selected, points: scores[Math.abs(selected - winningBand())] };
   if (practice) practiceEntry = entry;
   else {
@@ -508,8 +511,6 @@ window.addEventListener('storage', (event) => {
 document.addEventListener('visibilitychange', tick);
 new ResizeObserver(draw).observe(canvas);
 setInterval(tick, 15_000);
-$('#home').hidden = inDossier;
-$('#dossier').hidden = !inDossier;
 applyLanguage(preferredLanguage());
 tick();
 if (!inDossier && location.hash === '#archives') requestAnimationFrame(() => $('#archives').scrollIntoView());

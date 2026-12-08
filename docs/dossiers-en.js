@@ -106,6 +106,206 @@ export const englishDossiers = {
     explanation: 'After the 15 April sell-off, the shares fell again in the next session before recovering. Euronext market holidays are excluded from the five-session window.',
     source: 'Euronext Paris · unadjusted closing prices',
   },
+  "nvidia-resultats-2024": {
+    title: "NVIDIA announces a stock split",
+    context: ["About NVIDIA", "NVIDIA designs graphics processors for gaming and high-performance computing. Its accelerators train and run AI models in data centres."],
+    clues: [
+      ["AI computing drives sales", "Data centre revenue reached $22.6 billion. Its year-on-year growth shows why this division matters to the case.", "Data centres"],
+      ["Ten shares for one", "NVIDIA plans to multiply its share count by ten. The split alone divides the price per share by ten and leaves the total value of a holding unchanged.", "Stock split"],
+    ],
+    explanation: "The first session closes +2.57% from the starting point. The fifth ends +5.62%. The split did not take effect until June. The five-session gain reflects a change in the stock’s valuation.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "jpmorgan-marge-2024": {
+    title: "JPMorgan and the cost of money",
+    context: ["About JPMorgan Chase", "JPMorgan Chase takes deposits, makes loans and helps companies access capital markets. Interest rates affect both lending income and funding costs."],
+    clues: [
+      ["The bank reports quarterly profit", "JPMorgan reports net income of $13.4 billion. The total combines several businesses, including lending, banking services and markets.", "Earnings"],
+      ["Net interest income gives another reference point", "The presentation separates net interest income from other revenue. It reflects interest collected on assets and interest paid for funding.", "Net interest income"],
+    ],
+    explanation: "The first session closes +0.05% from the starting point. The fifth ends +1.65%. The rebound after earnings shows how a five-session window can give a different result from the initial response.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "tesla-modeles-2024": {
+    title: "Tesla plans lower-priced models",
+    context: ["About Tesla", "Tesla sells electric vehicles and energy storage systems. Vehicle volumes, pricing and factory costs influence automotive margins."],
+    clues: [
+      ["Tesla delivers about 387,000 vehicles", "The manufacturer produced more vehicles than it delivered during the quarter. Deliveries give an early reading on sales ahead of the financial results.", "Deliveries"],
+      ["The lower-priced vehicle plan takes shape", "The quarterly update discusses more affordable models and the use of existing production lines. The planned timetable and actual sales are separate milestones.", "Model range"],
+    ],
+    explanation: "The first session closes +4.97% from the starting point. The fifth ends +11.02%. The rebound continued after the 24 April session, despite the weaker deliveries reported earlier that month.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "apple-vision-2024": {
+    title: "Apple launches Vision Pro",
+    context: ["About Apple", "Apple sells devices such as the iPhone and Mac, alongside digital services. Vision Pro adds a new type of device to that ecosystem."],
+    clues: [
+      ["The headset comes to the US", "Apple sets the US launch for 2 February, starting at $3,499. That puts the device in a premium price segment.", "Product"],
+      ["Apple reports earnings ahead of launch", "Quarterly revenue rose 2% year on year and earnings per share rose 16%. The figures describe the existing business before headset sales began.", "Earnings"],
+    ],
+    explanation: "The first session closes +0.98% from the starting point. The fifth ends +1.61%. The move measures Apple’s whole business. It cannot tell us how many headsets were sold.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "obligations-fed-decembre-2024": {
+    title: "The Fed cuts rates in December",
+    context: ["About iShares Treasury Bond ETF", "TLT is an exchange-traded fund holding US Treasury bonds with more than twenty years to maturity. Their prices are sensitive to changes in long-term rates."],
+    clues: [
+      ["The Fed cuts by a quarter point", "The central bank lowers its policy range to 4.25–4.50%. The decision concerns a short-term rate, while the fund holds long-term debt.", "Policy rate"],
+      ["The projected path for 2025 changes", "The median projection for the end of 2025 rises from 3.4% in September to 3.9%. Expected future rates can weigh on bond prices even when the current rate falls.", "Projections"],
+    ],
+    explanation: "The first session closes -1.51% from the starting point. The fifth ends -1.50%. TLT fell despite the policy-rate cut. Long-duration bond funds remain sensitive to expectations for rates years ahead.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "disney-streaming-2024": {
+    title: "Disney takes stock of streaming",
+    context: ["About Disney", "Disney runs theme parks, produces films and sells streaming subscriptions. Content costs and customer acquisition can absorb growth in subscription revenue."],
+    clues: [
+      ["Entertainment streaming turns profitable", "Disney reports operating profit from its direct-to-consumer entertainment services. The scope of that measure matters when interpreting streaming as a whole.", "Streaming"],
+      ["Management discusses the path to profitability", "Management keeps its target of profitability for the combined streaming business in the fourth fiscal quarter. The reported results and the target refer to different periods.", "Outlook"],
+    ],
+    explanation: "The first session closes +0.05% from the starting point. The fifth ends -0.04%. The sharp drop on 7 May was already in the starting price. The result measures what happened afterwards.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "amd-centres-donnees-2024": {
+    title: "AMD bets on data centres",
+    context: ["About AMD", "AMD designs processors for PCs, consoles and servers. Its Instinct chips compete in the same AI accelerator market as some NVIDIA chips."],
+    clues: [
+      ["AMD unveils the MI325X accelerator", "The chip targets data centres and AI workloads. A product announcement shows what is coming, while sales reveal commercial adoption.", "AI products"],
+      ["Data centre revenue sets a record", "The division reaches $3.5 billion in quarterly revenue. The release separates that growth driver from gaming and embedded products.", "Earnings"],
+    ],
+    explanation: "The first session closes -3.05% from the starting point. The fifth ends -2.36%. The results show divisions moving at different speeds. The share price reflects the market’s view of the entire company.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "walmart-commerce-2024": {
+    title: "Walmart gains speed online",
+    context: ["About Walmart", "Walmart sells consumer goods in stores and online. Its physical network also supports pickup and delivery."],
+    clues: [
+      ["Global online sales rise 27%", "Walmart points to store-fulfilled orders and marketplace sales. Its shops therefore also help it grow its digital business.", "Online sales"],
+      ["Walmart raises its full-year outlook", "The presentation updates full-year sales and adjusted earnings guidance. Those targets give investors another benchmark alongside the published results.", "Guidance"],
+    ],
+    explanation: "The first session closes +0.67% from the starting point. The fifth ends +5.44%. The rise extended beyond earnings day. The five sessions include both the market digesting the results and other news.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "boeing-max-2024": {
+    title: "Boeing faces a production cap",
+    context: ["About Boeing", "Boeing makes commercial aircraft and defence equipment. In civil aviation, production and delivery delays can affect when cash comes in."],
+    clues: [
+      ["The FAA halts MAX production expansion", "The US regulator says it will not allow an expansion until quality issues are resolved. That cap limits Boeing’s ability to speed up deliveries.", "Production"],
+      ["Inspections provide a path back to service", "The FAA describes checks for the grounded aircraft. Returning them to service concerns planes already delivered, while the cap affects future production.", "Inspections"],
+    ],
+    explanation: "The first session closes +1.78% from the starting point. The fifth ends +3.93%. The stock can rebound while a production cap remains in place. Returning aircraft to service and delivering new ones are separate issues.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "alphabet-dividende-2024": {
+    title: "Alphabet introduces a dividend",
+    context: ["About Alphabet", "Alphabet includes Google, YouTube and a cloud computing business. Advertising funds much of the group, while data centres require substantial investment."],
+    clues: [
+      ["Alphabet reports sales and margins", "The group reports $80.5 billion in revenue and a 32% operating margin. Those figures provide a reference for the quarter’s profitability.", "Earnings"],
+      ["The board approves 20 cents per share", "The first dividend is approved for all three share classes. The decision introduces a regular cash payment to shareholders alongside buybacks.", "Dividend"],
+    ],
+    explanation: "The first session closes -3.33% from the starting point. The fifth ends -2.71%. The price retreated after its 26 April jump. The start of a dividend and the five-session move describe different things.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "goldman-trading-2024": {
+    title: "Goldman Sachs and the return of dealmaking",
+    context: ["About Goldman Sachs", "Goldman Sachs advises companies, arranges securities offerings and trades in financial markets. Advisory and underwriting fees depend on the volume and size of deals."],
+    clues: [
+      ["Earnings reach $8.40 per share", "The firm improves earnings from the same quarter of 2023. The results also break down the contributions of its businesses.", "Earnings"],
+      ["Underwriting fees improve", "The results and their presentation distinguish investment banking fees from trading. Debt issuance tells a different part of the story from trading profits.", "Investment banking"],
+    ],
+    explanation: "The first session closes +1.43% from the starting point. The fifth ends -0.78%. The reported profit covers the previous quarter. Fees from future deals are still uncertain.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "netflix-abonnes-2025": {
+    title: "Netflix crosses 300 million",
+    context: ["About Netflix", "Netflix sells video subscriptions globally and offers an ad-supported plan. Revenue depends on subscriber numbers, pricing and advertising."],
+    clues: [
+      ["Netflix passes 300 million memberships", "Nearly 19 million net paid memberships were added during the quarter. The letter shows year-end momentum and sets out the outlook.", "Subscriptions"],
+      ["Management discusses price increases", "Netflix raises some prices in several markets, including the US. Higher prices can lift revenue per customer, while cancellations can reduce the benefit.", "Prices"],
+    ],
+    explanation: "The first session closes +3.24% from the starting point. The fifth ends +2.53%. The first session after the shareholder letter is already reflected in the starting price. The prediction begins after that initial move.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "ford-pro-2024": {
+    title: "Ford Pro supports the group",
+    context: ["About Ford", "Ford sells passenger cars and commercial vehicles. Ford Pro serves commercial fleets, while Model e focuses on electric vehicles."],
+    clues: [
+      ["Ford Pro revenue grows 13%", "The commercial division grows and its paid software subscriptions rise. Fleet services can generate revenue after the vehicle sale.", "Fleets"],
+      ["Ford updates its annual target", "The carmaker expects about $10 billion in adjusted operating earnings for the year. Expected electric-vehicle losses weigh on that target despite Ford Pro’s contribution.", "Guidance"],
+    ],
+    explanation: "The first session closes +0.58% from the starting point. The fifth ends +1.83%. The initial disappointment is visible on the chart. The result measures the move from that lower close.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "pfizer-releve-2024": {
+    title: "Pfizer raises its outlook",
+    context: ["About Pfizer", "Pfizer develops and sells medicines and vaccines. Seasonal orders and sales of treatments can shift revenue sharply from quarter to quarter."],
+    clues: [
+      ["COVID products support revenue", "The release separates sales of Comirnaty and Paxlovid. That breakdown helps distinguish their contribution from growth in the rest of the portfolio.", "Sales"],
+      ["Pfizer revises its 2024 targets", "Pfizer raises its ranges for annual revenue and adjusted earnings. The revision gives a view of the rest of the year alongside the quarter that has ended.", "Guidance"],
+    ],
+    explanation: "The first session closes +0.21% from the starting point. The fifth ends -1.65%. The price fell over the window despite higher guidance. The five sessions capture the whole stock, beyond the performance of COVID products.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "microsoft-azure-2025": {
+    title: "Microsoft and the cost of AI",
+    context: ["About Microsoft", "Microsoft sells software and digital services. Through Azure it rents computing power and storage to businesses from its data centres."],
+    clues: [
+      ["Azure and other cloud services grow 31%", "Microsoft reports that year-on-year rate for Azure and other cloud services. Its scope is narrower than Microsoft’s overall cloud business.", "Azure"],
+      ["Infrastructure costs weigh on margins", "Management says building AI infrastructure contributed to lower cloud gross margin. Demand growth and the cost of adding capacity both matter.", "Margin"],
+    ],
+    explanation: "The first session closes +0.02% from the starting point. The fifth ends +0.20%. The 30 January drop is already in the starting price. The result covers the five closes after that initial earnings reaction.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "coinbase-volume-2024": {
+    title: "Coinbase rides a trading rebound",
+    context: ["About Coinbase", "Coinbase operates a cryptocurrency exchange and also sells custody and subscription services. The chart follows Coinbase stock, whose revenues depend partly on user activity."],
+    clues: [
+      ["Trading boosts revenue", "The company reports higher transaction revenue for the quarter. Fees depend on volumes and the types of clients placing orders.", "Transactions"],
+      ["Custody and subscriptions diversify revenue", "The letter also details subscription and services revenue. Those revenues give investors another benchmark when trading volumes shift.", "Services"],
+    ],
+    explanation: "The first session closes +1.65% from the starting point. The fifth ends -10.00%. Reported fees describe the previous quarter. The share price can then move with expectations for future trading volumes.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "gm-perspectives-2025": {
+    title: "General Motors sets its 2025 targets",
+    context: ["About General Motors", "General Motors sells vehicles under brands including Chevrolet and Cadillac. Margins vary with pricing, model mix, production costs and financing."],
+    clues: [
+      ["GM reports $187 billion in annual revenue", "The group publishes both fourth-quarter and full-year results. That record provides a starting point for judging its 2025 targets.", "Earnings"],
+      ["Management explains its priorities for 2025", "The letter discusses the vehicle mix and expected improvements in the electric business. Future earnings remain sensitive to production rates and pricing.", "Outlook"],
+    ],
+    explanation: "The first session closes -0.52% from the starting point. The fifth ends -2.94%. Annual guidance and past results are separate pieces of information. Here, the share price fell further after the prediction date.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "meta-depenses-ia-2024": {
+    title: "Meta steps up AI spending",
+    context: ["About Meta", "Meta operates Facebook, Instagram and WhatsApp. Advertising provides most of its revenue, while AI infrastructure requires substantial investment."],
+    clues: [
+      ["Meta reports higher revenue", "Quarterly revenue rises 27% year on year. The release also reports the number of ad impressions and the average ad price, two distinct drivers.", "Advertising"],
+      ["Meta plans to invest more", "The results accompany a higher capital expenditure range. Additional computing capacity costs money before it can generate new revenue.", "Investment"],
+    ],
+    explanation: "The first session closes +0.43% from the starting point. The fifth ends +0.07%. The sharp drop after earnings is already in the starting price. A near-zero final result does not mean that initial drop was recovered.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "adobe-abonnements-2024": {
+    title: "Adobe reports its recurring revenue",
+    context: ["About Adobe", "Adobe makes creative and document software, including Photoshop and Acrobat. Subscriptions and renewals are central to its revenue."],
+    clues: [
+      ["Adobe announces a record quarter", "Revenue reaches $5.41 billion. The segment figures help explain growth in creative and document tools.", "Earnings"],
+      ["Adobe discusses its subscription target", "Management discusses recurring revenue and targets for the next quarter. This subscription metric gives a different reading from revenue already recognised.", "Recurring revenue"],
+    ],
+    explanation: "The first session closes -2.86% from the starting point. The fifth ends -2.71%. The decline after the prediction adds to the drop in the session after the release. Record sales describe the past, while the price also reflects expectations.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
+  "amazon-aws-change-2025": {
+    title: "Amazon balances cloud growth and currency effects",
+    context: ["About Amazon", "Amazon operates an online marketplace and a large logistics network. AWS supplies on-demand computing services to businesses."],
+    clues: [
+      ["AWS sales rise 19%", "Amazon reports AWS separately from its retail operations. Cloud growth can therefore be examined apart from the retail business.", "AWS"],
+      ["Amazon quantifies a currency headwind", "For the next quarter Amazon expects a roughly $2.1 billion currency headwind to sales. Sales in foreign currencies are worth less when converted if the dollar strengthens.", "Guidance"],
+    ],
+    explanation: "The first session closes +1.74% from the starting point. The fifth ends -0.21%. Exchange rates affect consolidated sales guidance. The small five-session move does not isolate the effect of currencies or AWS.",
+    source: 'Yahoo Finance · split-adjusted closing prices',
+  },
 };
 
 export function dossierCopy(episode, language) {
